@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel | Shahroz Ali{% endblock %}
+
+{% block content %}
+<section class="section admin-section">
+    <h2 class="section-title">Admin <span>Panel</span></h2>
+    <p class="section-sub">Welcome Shahroz! Here is everything stored in your database.</p>
+
+    <!-- ====== Stats ====== -->
+    <div class="admin-stats">
+        <div class="stat-card">
+            <div class="stat-number">{{ users|length }}</div>
+            <div class="stat-label">Registered Users</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ users|selectattr('is_verified')|list|length }}</div>
+            <div class="stat-label">Verified Users</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ messages|length }}</div>
+            <div class="stat-label">Messages Received</div>
+        </div>
+    </div>
+
+    <!-- ====== Messages ====== -->
+    <h3 class="admin-heading">Messages</h3>
+    {% if messages %}
+    <div class="table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>From</th><th>Email</th><th>Subject</th>
+                    <th>Message</th><th>Date</th><th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in messages %}
+                <tr>
+                    <td>{{ m.name }}</td>
+                    <td>{{ m.email }}</td>
+                    <td>{{ m.subject }}</td>
+                    <td class="msg-cell">{{ m.message }}</td>
+                    <td>{{ m.created_at.strftime('%d %b %Y %H:%M') }}</td>
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('admin_delete_message', message_id=m.id) }}"
+                              class="delete-form">
+                            <button type="submit" class="btn-delete">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="empty-note">No messages yet.</p>
+    {% endif %}
+
+    <!-- ====== Users ====== -->
+    <h3 class="admin-heading">Registered Users</h3>
+    {% if users %}
+    <div class="table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Name</th><th>Email</th><th>Gender</th><th>City</th>
+                    <th>Profession</th><th>Verified</th><th>Joined</th><th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>{{ u.name }}</td>
+                    <td>{{ u.email }}</td>
+                    <td>{{ u.gender }}</td>
+                    <td>{{ u.city }}</td>
+                    <td>{{ u.profession }}</td>
+                    <td>
+                        {% if u.is_verified %}
+                            <span class="badge badge-yes">Yes</span>
+                        {% else %}
+                            <span class="badge badge-no">No</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ u.created_at.strftime('%d %b %Y') }}</td>
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('admin_delete_user', user_id=u.id) }}"
+                              class="delete-form">
+                            <button type="submit" class="btn-delete">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="empty-note">No users yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

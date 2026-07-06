@@ -1,0 +1,39 @@
+# ============================================================
+#  render.yaml  -  Render deployment configuration
+#  Render reads this file automatically when you create a
+#  "Blueprint" deployment, or you can copy these settings
+#  manually into the dashboard.
+# ============================================================
+services:
+  - type: web
+    name: shahroz-portfolio
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      # ----- set the real values in the Render dashboard -----
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: MAIL_ENABLED
+        value: "True"
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false

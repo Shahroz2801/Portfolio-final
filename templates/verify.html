@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Verify Email | Shahroz Ali{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-card">
+        <h2>Verify Your <span>Email</span></h2>
+        <p class="auth-sub">
+            We sent a 6-digit verification code to <b>{{ email }}</b>.<br>
+            Enter it below to activate your account.
+        </p>
+
+        <form method="POST" action="{{ url_for('verify') }}" novalidate>
+            <input type="hidden" name="email" value="{{ email }}">
+
+            <div class="form-group">
+                <label for="code">Verification Code</label>
+                <input type="text" id="code" name="code" class="code-input"
+                       placeholder="______" maxlength="6" inputmode="numeric"
+                       pattern="[0-9]{6}" autocomplete="one-time-code" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Verify My Email</button>
+        </form>
+
+        <form method="POST" action="{{ url_for('resend_code') }}" class="resend-form">
+            <input type="hidden" name="email" value="{{ email }}">
+            <p class="auth-switch">
+                Didn't get the code?
+                <button type="submit" class="link-btn">Resend code</button>
+            </p>
+        </form>
+    </div>
+</section>
+{% endblock %}

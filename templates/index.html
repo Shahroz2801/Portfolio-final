@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+    <div class="hero-text">
+        <p class="hero-hello">Hello, I am</p>
+        <h1>Shahroz Ali</h1>
+        <h2 class="typing" id="typingText">Software Engineer</h2>
+        <p class="hero-desc">
+            I build modern, fast and reliable web applications. From beautiful
+            front-ends to powerful databases and back-end logic &mdash; I love
+            turning ideas into real working products.
+        </p>
+        <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">View My Work</a>
+            <a href="{{ url_for('contact') }}" class="btn btn-outline">Contact Me</a>
+        </div>
+    </div>
+    <div class="hero-photo">
+        <img src="{{ url_for('static', filename='images/Shahroz.jpeg') }}" alt="Shahroz Ali">
+    </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about">
+    <h2 class="section-title">About <span>Me</span></h2>
+    <div class="about-grid">
+        <div class="about-photo">
+            <img src="{{ url_for('static', filename='images/Shahroz.jpeg') }}" alt="Shahroz Ali">
+        </div>
+        <div class="about-text">
+            <h3>Software Engineer &amp; Web Developer</h3>
+            <p>
+                I am <b>Shahroz Ali</b>, a passionate software engineer with hands-on
+                experience in building complete web projects from start to finish.
+                I have worked on many websites and web applications &mdash; designing
+                the user interface, writing the logic that makes everything work,
+                and connecting it all to secure databases in the cloud.
+            </p>
+            <p>
+                My focus is always on writing clean, understandable code and
+                creating websites that are fast, responsive on every device, and
+                easy for people to use. I enjoy learning new technologies and
+                solving real problems with software.
+            </p>
+            <ul class="about-facts">
+                <li><b>Name:</b> Shahroz Ali</li>
+                <li><b>Role:</b> Software Engineer</li>
+                <li><b>Email:</b> shahrozali.f105@gmail.com</li>
+                <li><b>Focus:</b> Full-stack Web Development</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="section section-alt" id="skills">
+    <h2 class="section-title">My <span>Skills</span></h2>
+    <div class="skills-grid">
+        <div class="skill-card">
+            <h3>HTML5</h3>
+            <p>Semantic, accessible page structure for every kind of website.</p>
+            <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+        </div>
+        <div class="skill-card">
+            <h3>CSS3</h3>
+            <p>Modern responsive layouts with Flexbox, Grid and animations.</p>
+            <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-card">
+            <h3>JavaScript</h3>
+            <p>Interactive user interfaces, validation and dynamic content.</p>
+            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill-card">
+            <h3>Python</h3>
+            <p>Back-end development with Flask, APIs and automation scripts.</p>
+            <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-card">
+            <h3>SQL Databases</h3>
+            <p>Designing tables and queries with MySQL / TiDB Cloud.</p>
+            <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
+        </div>
+        <div class="skill-card">
+            <h3>Git &amp; Tools</h3>
+            <p>Version control, debugging and deploying real projects.</p>
+            <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="section" id="projects">
+    <h2 class="section-title">My <span>Projects</span></h2>
+    <p class="section-sub">Some of the web projects I have built and worked on.</p>
+    <div class="projects-grid">
+        <div class="project-card">
+            <div class="project-tag">Full-Stack</div>
+            <h3>E-Commerce Store</h3>
+            <p>
+                A complete online shop with product catalog, shopping cart,
+                user accounts and order management. Built with HTML, CSS,
+                JavaScript on the front-end and Python with a MySQL database
+                on the back-end.
+            </p>
+            <div class="project-tech">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>MySQL</span>
+            </div>
+        </div>
+        <div class="project-card">
+            <div class="project-tag">Web App</div>
+            <h3>Task Manager</h3>
+            <p>
+                A productivity application where users can create, organise and
+                track their daily tasks with deadlines and priorities. Includes
+                login system and saves everything to a cloud database.
+            </p>
+            <div class="project-tech">
+                <span>JavaScript</span><span>Python</span><span>Flask</span><span>SQL</span>
+            </div>
+        </div>
+        <div class="project-card">
+            <div class="project-tag">Website</div>
+            <h3>Restaurant Website</h3>
+            <p>
+                A modern restaurant site with digital menu, photo gallery and an
+                online table reservation form. Fully responsive design that looks
+                great on mobiles, tablets and desktops.
+            </p>
+            <div class="project-tech">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+            </div>
+        </div>
+        <div class="project-card">
+            <div class="project-tag">Full-Stack</div>
+            <h3>Blog Platform</h3>
+            <p>
+                A blogging platform where writers can publish articles, readers
+                can comment, and an admin panel controls all the content.
+                Secure authentication and database storage included.
+            </p>
+            <div class="project-tech">
+                <span>Python</span><span>Flask</span><span>MySQL</span><span>CSS</span>
+            </div>
+        </div>
+        <div class="project-card">
+            <div class="project-tag">Dashboard</div>
+            <h3>Analytics Dashboard</h3>
+            <p>
+                An admin dashboard showing live statistics with charts and
+                tables, user management and report exports &mdash; the kind of
+                panel that powers a business behind the scenes.
+            </p>
+            <div class="project-tech">
+                <span>JavaScript</span><span>Python</span><span>SQL</span>
+            </div>
+        </div>
+        <div class="project-card">
+            <div class="project-tag">Portfolio</div>
+            <h3>This Website</h3>
+            <p>
+                The site you are looking at right now! Separate HTML, CSS,
+                JavaScript and Python files, login with email verification,
+                a contact system and an admin panel &mdash; all connected to a
+                TiDB Cloud database.
+            </p>
+            <div class="project-tech">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>TiDB</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CONTACT CALL ================= -->
+<section class="section section-alt contact-call">
+    <h2 class="section-title">Let's <span>Work Together</span></h2>
+    <p class="section-sub">
+        Have a project in mind or just want to say hello?
+        {% if logged_in %}
+            Send me a message and I will get back to you.
+        {% else %}
+            Login or create an account to send me a message.
+        {% endif %}
+    </p>
+    <a href="{{ url_for('contact') }}" class="btn btn-primary">Send Me a Message</a>
+</section>
+
+{% endblock %}
